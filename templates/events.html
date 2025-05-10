@@ -3,20 +3,72 @@
 {% block title %}Selwyn Event Ticketing - Events{% endblock %}
 
 {% block content %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6">
+      <div class="card border-warning bg-dark-soft shadow-lg">
+        <div class="card-header bg-warning text-dark py-3">
+          <h2 class="h4 mb-0 text-center">
+            <i class="bi bi-calendar-event me-2"></i>
+            Available Events
+          </h2>
+        </div>
+        
+        <div class="card-body p-4">
+          {% if event_id is not defined %}
+          <form action="events/customerlist" method="POST" class="needs-validation">
+            <div class="mb-4">
+              <label for="event_id" class="form-label text-white mb-3">
+                <i class="bi bi-ticket-detailed me-2"></i>
+                Select Event
+              </label>
+              <div class="input-group">
+                <span class="input-group-text bg-warning text-dark">
+                  <i class="bi bi-list-ul"></i>
+                </span>
+                <select class="form-select border-warning bg-dark text-white" 
+                        name="event_id" 
+                        id="event_id" 
+                        required>
+                  <option disabled selected value="">Choose an event...</option>
+                  {% for event in events %}
+                  <option value="{{event['event_id']}}" 
+                          class="bg-dark text-white"
+                          {% if request.form['event_id'] == event['event_id'] %}selected{% endif %}>
+                    {{ event['event_name'] }}
+                  </option>
+                  {% endfor %}
+                </select>
+              </div>
+              <div class="invalid-feedback text-warning mt-2">
+                <i class="bi bi-exclamation-circle me-2"></i>
+                Please select an event to continue
+              </div>
+            </div>
 
-{% if event_id is not defined %}
-<form action="events/customerlist" method="POST" class="needs-validation" novalidate>
-    <div>
-        <label for="eventlist">Select the Event to display</label>
-        <select class="form-select" name="event_id" id="event_id" required>
-            <option disabled selected value="">Choose an Event</option> {% for event in events %} <option
-                value="{{event['event_id']}}">{{event['event_name']}}</option> {% endfor %}
-        </select>
-        <div class="invalid-feedback"> Please choose an Event. </div>
+            <div class="d-grid mt-4">
+              <button class="btn btn-warning fw-bold py-2" type="submit"
+                      {% if not events %}disabled{% endif %}>
+                <i class="bi bi-arrow-right-circle me-2"></i>
+                {% if request.method == 'POST' and not request.form.event_id %}
+                  Please Select an Event
+                {% else %}
+                  View Event Details
+                {% endif %}
+              </button>
+            </div>
+          </form>
+          {% endif %}
+        </div>
+      </div>
+      
+      <div class="mt-4 text-center">
+        <a href="{{ url_for('home') }}" class="btn btn-outline-warning">
+          <i class="bi bi-arrow-left-circle me-2"></i>
+          Back to Home
+        </a>
+      </div>
     </div>
-    <button class="btn btn-primary" type="submit">Select Event</button>
-</form>
-
-{% endif %}
-
+  </div>
+</div>
 {% endblock %}

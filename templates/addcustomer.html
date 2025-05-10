@@ -1,0 +1,35 @@
+<!-- Page to Add New Customer -->
+{% extends "base.html" %}
+{% block content %}
+<div class="container py-5">
+  <div class="card border-warning bg-dark">
+    <div class="card-header bg-warning text-dark py-3">
+      <h2 class="h4 mb-0"><i class="bi bi-person-plus me-2"></i>Add Customer</h2>
+    </div>
+    <div class="card-body">
+      <!--Form to add new customers by entering First Name, Family Name, Date of Birth and Email-->
+      <form method="POST">
+        <div class="mb-4">
+          <label class="form-label text-white">First Name</label>
+          <input type="text" name="first_name" class="form-control bg-dark text-white border-warning" 
+          pattern="[A-Za-z]{2,}" title="Only letters, at least 2 characters" required>
+           </div>
+        <div class="mb-4">
+          <label class="form-label text-white">Family Name</label>
+          <input type="text" name="family_name" class="form-control bg-dark text-white border-warning"
+          pattern="[A-Za-z]{2,}" title="Only letters, at least 2 characters" required>
+        </div>
+        <div class="mb-4">
+          <label class="form-label text-white">Date of Birth</label>
+          <input type="date" name="date_of_birth" class="form-control bg-dark text-white border-warning" required>
+        </div>
+        <div class="mb-4">
+          <label class="form-label text-white">Email</label>
+          <input type="email" name="email" class="form-control bg-dark text-white border-warning" required>
+        </div>
+        <button type="submit" class="btn btn-warning w-100">Save Customer</button>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -3,9 +3,63 @@
 {% block title %}Selwyn Event Ticketing - Customers{% endblock %}
 
 {% block content %}
+<!--Page to display the selected event details-->
+<div class="container py-4">
+  <div class="card border-warning bg-dark">
+    <div class="card-header bg-warning text-dark py-3">
+      <div class="d-flex justify-content-between align-items-center">
+        <div>
+          <h2 class="h4 mb-0">
+            <i class="bi bi-people-fill me-2"></i>
+            {{ event_name }}
+          </h2>
+          <p class="mb-0 mt-1 small">{{ event_date }}</p>
+        </div>
+        <span class="badge bg-dark text-warning fs-6">
+          {{ customerlist|length }} Attendees
+        </span>
+      </div>
+    </div>
 
-<p>Events</p>
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-dark table-hover table-striped mb-0">
+          <thead class="table-warning">
+            <tr>
+              <th class="ps-4"><i class="bi bi-person-badge me-2"></i>Customer Name</th>
+              <th class="text-center"><i class="bi bi-calendar-event me-2"></i>Date of Birth</th>
+              <th class="text-end pe-4"><i class="bi bi-ticket-perforated me-2"></i>Tickets</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for customer in customerlist %}
+            <tr>
+              <td class="ps-4">
+                <a class="text-decoration-none text-warning" href="/customers/{{ customer.customer_id }}/tickets?source=eventcustomerlist&event_id={{ event_id }}"
+                >
+                  {{ customer.family_name }}, {{ customer.first_name }}
+                </a>
+              </td>
+              <td class="text-center">{{ customer.date_of_birth }}</td>
+              <td class="text-end pe-4">
+                <span class="badge bg-warning text-dark fs-6">
+                  {{ customer.total_tickets }}
+                </span>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
 
-<!-- Display a list of customers who have purchased tickets for a particular event -->
+  <div class="mt-4 text-center">
+    <a href="{{ url_for('events') }}" class="btn btn-outline-warning">
+      <i class="bi bi-arrow-left-circle me-2"></i>
+      Back to Events
+    </a>
+  </div>
+</div>
 
 {% endblock %}

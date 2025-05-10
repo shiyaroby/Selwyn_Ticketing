@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block title %}Selwyn Event Ticketing - Customers{% endblock %}
+
+{% block content %}
+
+<!--Listing customers and Add Customer button on the bottom-->
+<div class="container py-5">
+  <div class="card border-warning bg-dark-soft shadow-lg">
+    <div class="card-header bg-warning text-dark py-3">
+      <h2 class="h4 mb-0 text-center">
+        <i class="bi bi-people-fill me-2"></i>
+        Customer List
+      </h2>
+    </div>
+
+    <!--Customer list with Name(Family Name, First Name), Date of Birth, Email and Actions(Edit)-->
+    <div class="card-body p-4">
+      <!--Button to add new customer-->
+      <div class="d-grid mt-4">
+        <a href="/customers/add" class="btn btn-warning fw-bold py-2">
+          <i class="bi bi-plus-circle me-2"></i>
+          Add New Customer
+        </a>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-dark table-hover table-striped mb-0">
+          <thead class="table-warning">
+            <tr>
+              <th class="ps-4"><i class="bi bi-person-badge me-2"></i>Customer Name</th>
+              <th class="text-center"><i class="bi bi-calendar-event me-2"></i>Date of Birth</th>
+              <th class="text-center"><i class="bi bi-envelope me-2"></i>Email</th>
+              <th class="text-end pe-4"><i class="bi bi-gear me-2"></i>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% for customer in customerlist %}
+            <tr>
+              <td class="ps-4">
+                {{ customer.family_name }}, {{ customer.first_name }}
+              </td>
+              <td class="text-center">{{ customer.date_of_birth.strftime('%d %b %Y') }}</td>
+              <td class="text-center">{{ customer.email }}</td>
+              <td class="text-end pe-4">
+                <div class="d-flex gap-2 justify-content-end">
+                  <a href="/customers/{{ customer.customer_id }}/tickets?source=customers"
+                    class="btn btn-warning btn-sm py-1 px-3">
+                    <i class="bi bi-ticket-detailed me-2"></i>Tickets
+                  </a>
+                  <a href="/customers/edit/{{ customer.customer_id }}" class="btn btn-outline-warning btn-sm py-1 px-3">
+                    <i class="bi bi-pencil-square me-2"></i>Edit
+                  </a>
+                </div>
+              </td>
+            </tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- Button to return to Home page-->
+  <div class="mt-4 text-center">
+    <a href="{{ url_for('home') }}" class="btn btn-outline-warning">
+      <i class="bi bi-arrow-left-circle me-2"></i>
+      Back to Home
+    </a>
+  </div>
+
+  {% endblock %}
