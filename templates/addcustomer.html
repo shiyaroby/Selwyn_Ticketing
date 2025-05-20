@@ -1,35 +1,87 @@
-<!-- Page to Add New Customer -->
 {% extends "base.html" %}
+
+{% block title %}Selwyn Event Ticketing - Add Customer{% endblock %}
+
 {% block content %}
 <div class="container py-5">
   <div class="card border-warning bg-dark">
     <div class="card-header bg-warning text-dark py-3">
-      <h2 class="h4 mb-0"><i class="bi bi-person-plus me-2"></i>Add Customer</h2>
+      <h2 class="h4 mb-0 text-center">
+        <i class="bi bi-person-plus me-2"></i>
+        Add New Customer
+      </h2>
     </div>
-    <div class="card-body">
-      <!--Form to add new customers by entering First Name, Family Name, Date of Birth and Email-->
-      <form method="POST">
+
+    <div class="card-body p-4">
+      <form method="POST" class="needs-validation" novalidate>
+        <!-- First Name -->
         <div class="mb-4">
           <label class="form-label text-white">First Name</label>
-          <input type="text" name="first_name" class="form-control bg-dark text-white border-warning" 
-          pattern="[A-Za-z]{2,}" title="Only letters, at least 2 characters" required>
-           </div>
+          <input type="text" name="first_name"
+            class="form-control bg-dark text-white border-warning {% if errors.first_name %}is-invalid{% endif %}"
+            value="{{ form_data.first_name if form_data else '' }}" pattern="[A-Za-z' -]{2,}"
+            title="Only letters, at least 2 characters" required>
+          <div class="invalid-feedback text-danger">
+            {{ errors.first_name if errors.first_name else 'Please enter a valid first name (letters only, at least 2
+            characters)' }}
+          </div>
+        </div>
+
+        <!-- Family Name -->
         <div class="mb-4">
           <label class="form-label text-white">Family Name</label>
-          <input type="text" name="family_name" class="form-control bg-dark text-white border-warning"
-          pattern="[A-Za-z]{2,}" title="Only letters, at least 2 characters" required>
+          <input type="text" name="family_name"
+            class="form-control bg-dark text-white border-warning {% if errors.family_name %}is-invalid{% endif %}"
+            value="{{ form_data.family_name if form_data else '' }}" pattern="[A-Za-z' -]{2,}"
+            title="Only letters, at least 2 characters" required>
+          <div class="invalid-feedback text-danger">
+            {{ errors.family_name if errors.family_name else 'Please enter a valid family name (letters only, at least 2
+            characters)' }}
+          </div>
         </div>
+
+        <!-- Date of Birth -->
         <div class="mb-4">
           <label class="form-label text-white">Date of Birth</label>
-          <input type="date" name="date_of_birth" class="form-control bg-dark text-white border-warning" required>
+          <input type="date" name="date_of_birth"
+            class="form-control bg-dark text-white border-warning {% if errors.date_of_birth %}is-invalid{% endif %}"
+            value="{{ form_data.date_of_birth if form_data else '' }}" required>
+          <div class="invalid-feedback text-danger">
+            {{ errors.date_of_birth if errors.date_of_birth else 'Please select a valid date of birth' }}
+          </div>
         </div>
+
+        <!-- Email -->
         <div class="mb-4">
           <label class="form-label text-white">Email</label>
-          <input type="email" name="email" class="form-control bg-dark text-white border-warning" required>
+          <input type="email" name="email"
+            class="form-control bg-dark text-white border-warning {% if errors.email %}is-invalid{% endif %}"
+            value="{{ form_data.email if form_data else '' }}" required>
+          <div class="invalid-feedback text-danger">
+            {{ errors.email if errors.email else 'Please enter a valid email address' }}
+          </div>
         </div>
-        <button type="submit" class="btn btn-warning w-100">Save Customer</button>
+
+        <!-- Buttons -->
+        <div class="d-grid gap-2">
+          <button type="submit" class="btn btn-warning fw-bold py-2">
+            <i class="bi bi-save me-2"></i>
+            Save Customer
+          </button>
+          <a href="{{ url_for('customers') }}" class="btn btn-outline-warning">
+            <i class="bi bi-x-circle me-2"></i>
+            Cancel
+          </a>
+        </div>
       </form>
     </div>
+  </div>
+  <!-- Back to Customers Button -->
+  <div class="mt-4 text-center">
+    <a href="{{ url_for('customers') }}" class="btn btn-outline-warning">
+      <i class="bi bi-arrow-left-circle me-2"></i>
+      Back to Customers
+    </a>
   </div>
 </div>
 {% endblock %}

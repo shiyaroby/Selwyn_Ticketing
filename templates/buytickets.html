@@ -1,40 +1,92 @@
 {% extends "base.html" %}
+
 {% block content %}
 <div class="container py-5">
   <div class="card border-warning bg-dark">
     <div class="card-header bg-warning text-dark py-3">
-      <h2 class="h4 mb-0"><i class="bi bi-ticket-perforated me-2"></i>Buy Tickets</h2>
+      <h2 class="h4 mb-0"><i class="bi bi-ticket-perforated me-2"></i>
+        {% if event %}Buy Tickets for {{ event.event_name }}{% else %}Buy Tickets{% endif %}
+      </h2>
     </div>
     <div class="card-body">
-      <form method="POST">
-        <!-- Dropdown to choose from list of customers -->
+      <form method="POST" class="needs-validation" novalidate>
+        {% if event %}
+        <input type="hidden" name="event_id" value="{{ event.event_id }}">
+        <input type="hidden" name="from_event" value="{{ event.event_id }}">
+        <!-- <div class="mb-4">
+            <label class="form-label text-white">Event</label>
+            <input type="text" class="form-control bg-dark text-white border-warning" 
+                   value="{{ event.event_name }} ({{ event.event_date.strftime('%d %b %Y') }})" 
+                   readonly>
+            {% if form_errors and 'event_id' in form_errors %}
+              <div class="invalid-feedback d-block text-danger">
+                {{ form_errors['event_id'] }}
+              </div>
+            {% endif %}
+          </div>
+        {% else %}
+          <div class="mb-4">
+            <label class="form-label text-white">Select Event</label>
+            <select name="event_id"
+                    class="form-select bg-dark text-white border-warning {% if form_errors and 'event_id' in form_errors %}is-invalid{% endif %}"
+                    required>
+              <option value="" disabled selected>Choose an event...</option>
+              {% for ev in events %}
+                <option value="{{ ev.event_id }}"
+                        {% if request.form.get('event_id') == ev.event_id|string %}selected{% endif %}>
+                  {{ ev.event_name }} ({{ ev.event_date.strftime('%d %b %Y') }}) - {{ ev.remaining }} tickets left
+                </option>
+              {% endfor %}
+            </select>
+            <div class="invalid-feedback text-danger">
+              {{ form_errors['event_id'] | default('Please select an event.') }}
+            </div>
+          </div>
+        {% endif %} -->
+
+        <!-- Customer Selection -->
         <div class="mb-4">
           <label class="form-label text-white">Select Customer</label>
-          <select name="customer_id" class="form-select bg-dark text-white border-warning" required>
-            <option disabled selected>Choose a customer...</option>
+          <select name="customer_id"
+            class="form-select bg-dark text-white border-warning {% if form_errors and 'customer_id' in form_errors %}is-invalid{% endif %}"
+            required>
+            <option value="" disabled selected>Choose a customer...</option>
             {% for customer in customers %}
-              <option value="{{ customer.customer_id }}">{{ customer.family_name }}, {{ customer.first_name }}</option>
+            <option value="{{ customer.customer_id }}" {% if
+              request.form.get('customer_id')==customer.customer_id|string %}selected{% endif %}>
+              {{ customer.family_name }}, {{ customer.first_name }}
+            </option>
             {% endfor %}
           </select>
+          <div class="invalid-feedback text-danger">
+            {{ form_errors['customer_id'] | default('Please select a customer.') }}
+          </div>
         </div>
-        <!-- Dropdown to choose from list of events-->
-        <div class="mb-4">
-          <label class="form-label text-white">Select Event</label>
-          <select name="event_id" class="form-select bg-dark text-white border-warning" required>
-            <option disabled selected>Choose an event...</option>
-            {% for event in events %}
-              <option value="{{ event.event_id }}">{{ event.event_name }} ({{ event.event_date.strftime('%d %b %Y') }})</option>
-            {% endfor %}
-          </select>
-        </div>
-        <!-- Input for tickets needed -->
+
+        <!-- Ticket Quantity -->
         <div class="mb-4">
           <label class="form-label text-white">Number of Tickets</label>
-          <input type="number" name="tickets" class="form-control bg-dark text-white border-warning" min="1" required>
+          <input type="number" name="tickets" min="1" value="{{ request.form.get('tickets', '') }}"
+            class="form-control bg-dark text-white border-warning {% if form_errors and 'tickets' in form_errors %}is-invalid{% endif %}"
+            required>
+          <div class="invalid-feedback text-danger">
+            {{ form_errors['tickets'] | default('Please enter a valid number of tickets.') }}
+          </div>
+          {% if event and event.remaining %}
+          <small class="text-white-50">Maximum available: {{ event.remaining }}</small>
+          {% endif %}
         </div>
+
+        <!-- Submit Button -->
         <button type="submit" class="btn btn-warning w-100">Purchase Tickets</button>
       </form>
     </div>
+  </div>
+  <div class="mt-4 text-center">
+    <a href="{{ url_for('futureevents') }}" class="btn btn-outline-warning">
+      <i class="bi bi-arrow-left-circle me-2"></i>
+      Back to Future Events
+    </a>
   </div>
 </div>
 {% endblock %}
