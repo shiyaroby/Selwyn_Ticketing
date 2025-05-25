@@ -323,7 +323,7 @@ def editcustomer(customer_id):
 def futureevents():
     cursor = getCursor()
     cursor.execute("""
-        SELECT e.event_id, e.event_name, e.event_date, 
+        SELECT e.event_id, e.event_name, e.event_date,  e.age_restriction,
                e.capacity - COALESCE(SUM(ts.tickets_purchased), 0) AS remaining
         FROM events e
         LEFT JOIN ticket_sales ts ON e.event_id = ts.event_id
