@@ -4,8 +4,8 @@
 ## Design Decisions
 
 ### 1. Template Inheritance
-- **Decision:** Used `base.html` as a parent template for consistent header/navigation across all pages.  
-- **Reason:** Reduces code duplication and simplifies updates. Child templates extend `base.html` and inject content into blocks.
+- **Decision**: Used `base.html` as a parent template for consistent header/navigation across all pages.  
+- **Reason**: Reduces code duplication and simplifies updates. Child templates extend `base.html` and inject content into blocks.
 
 ### 2. Form Validation Approach
 - **Decision:** Combined client-side HTML5 validation with server-side checks in Flask. For example, I have used regex for names and date   boundaries.  
