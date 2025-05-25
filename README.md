@@ -4,20 +4,20 @@
 ## Design Decisions
 
 ### 1. Template Inheritance
-- **Decision**: Used `base.html` as a parent template for consistent header/navigation across all pages.  
-- **Reason**: Reduces code duplication and simplifies updates. Child templates extend `base.html` and inject content into blocks.
+- Decision: Used `base.html` as a parent template for consistent header/navigation across all pages.  
+- Reason: Reduces code duplication and simplifies updates. Child templates extend `base.html` and inject content into blocks.
 
 ### 2. Form Validation Approach
-- **Decision:** Combined client-side HTML5 validation with server-side checks in Flask. For example, I have used regex for names and date   boundaries.  
-- **Reason:** Ensures data integrity while providing immediate user feedback. Server-side validation prevents invalid submissions.
+- Decision: Combined client-side HTML5 validation with server-side checks in Flask. For example, I have used regex for names and date   boundaries.  
+- Reason: Ensures data integrity while providing immediate user feedback. Server-side validation prevents invalid submissions.
 
 ### 3. Navigation Structure
-- **Decision:** Highlighted active pages using `request.endpoint` to add `active` Bootstrap classes.  
-- **Reason:** Improves UX by visually indicating the current page.
+- Decision: Highlighted active pages using `request.endpoint` to add `active` Bootstrap classes.  
+- Reason: Improves UX by visually indicating the current page.
 
 ### 4. Sorting Logic
-- **Decision:** Implemented SQL `ORDER BY` for alphabetical sorting of customers and event dates.  
-- **Reason:** Offloads sorting to the database for efficiency. Example:  
+- Decision: Implemented SQL `ORDER BY` for alphabetical sorting of customers and event dates.  
+- Reason: Offloads sorting to the database for efficiency. Example:  
   ```sql
   ORDER BY family_name ASC, date_of_birth DESC
   ```
