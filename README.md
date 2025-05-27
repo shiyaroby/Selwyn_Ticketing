@@ -26,23 +26,15 @@
 - **Decision:** Calculated age using `TIMESTAMPDIFF` in SQL during ticket purchases.  
 - **Reason:** Ensures age is checked against the event date (not current date) for accuracy.
 
-### 6. Bootstrap Styling
-- **Decision:** Used Bootstrap classes exclusively for styling (no custom CSS).  
-- **Reason:** Complies with project constraints and ensures a professional, responsive design.
-
-### 7. Database Connection Management
-- **Decision:** Created a reusable `getCursor()` function to handle MySQL connections.  
-- **Reason:** Reduces overhead by reusing connections and simplifies error handling.
-
-### 8. Future Events Filtering
+### 6. Future Events Filtering
 - **Decision:** Calculated remaining tickets with `capacity - COALESCE(SUM(tickets_purchased), 0`.  
 - **Reason:** Ensures only events with available tickets and future dates are displayed.
 
-### 9. RESTful Routing
+### 7. RESTful Routing
 - **Decision:** Structured routes like `/customers/<int:customer_id>/tickets`.  
 - **Reason:** Follows REST conventions for clarity and maintainability.
 
-### 10. Centralized Validation
+### 8. Centralized Validation
 - **Decision:** Created `validate_customer_data()` function reused in add/edit routes.  
 - **Reason:** Avoids code duplication and ensures consistent validation logic.
 
@@ -94,10 +86,5 @@ VALUES ('Workshop', 'Educational hands-on sessions');
 - Add a `category_id` column to the `events` table to reference `event_categories`.  
 
 ---
-
-### Notes on Sample Data  
-- **Customers**: 20 entries with valid emails and birthdates.  
-- **Events**: 5 events with age restrictions, capacities, and future dates.  
-- **Ticket Sales**: Purchases respect event capacities (e.g., Event 1 has 30/50 tickets sold).  
 
 ```
