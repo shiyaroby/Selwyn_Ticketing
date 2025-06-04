@@ -38,11 +38,20 @@
 - **Decision:** Created `validate_customer_data()` function reused in add/edit routes.  
 - **Reason:** Avoids code duplication and ensures consistent validation logic.
 
+### 9. Unified Page for Edit, Add and Search Customer
+- **Decision:** Added edit, add and searching of customers in single page. 
+- **Reason:** Make the website user-friendly and accessible
+
+### 10. Clickable result for customer ticket summary
+- **Decision:** Created a button in the customer list  for ticket summary
+- **Reason:** Helps the user to easily navigate to that page
+
 ---
 
 # Image Sources
 - **Home Page Image:** Sourced from [Unsplash](https://images.unsplash.com/photo-1524368535928-5b5e00ddc76b).  
   Attribution: Photo by Vishnu R Nair via Unsplash.
+- **Logo:** Designed using Canva and saved to static files
 
 ---
 
@@ -87,4 +96,4 @@ VALUES ('Workshop', 'Educational hands-on sessions');
 
 ---
 
-```
+

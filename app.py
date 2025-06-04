@@ -35,11 +35,13 @@ def getCursor():
 
 @app.route("/")
 def home():
+    ''' Home route that displays the main landing page. '''
     return render_template("home.html")
 
 
 @app.route("/events", methods=["GET"])
 def events():
+    ''' Displays a list of all events from the database. '''
     cursor = getCursor()
     if request.method=="GET":
         # Lists the events        
@@ -51,6 +53,7 @@ def events():
 
 @app.route("/events/customerlist", methods=["GET", "POST"])
 def eventcustomerlist():
+    ''' Shows a list of customers who purchased tickets for a selected event. '''
     # Fetch event_id from either POST or GET
     if request.method == "POST":
         event_id = request.form.get('event_id')
@@ -82,6 +85,7 @@ def eventcustomerlist():
             c.first_name, 
             c.family_name, 
             c.date_of_birth, 
+            c.email,
             SUM(ts.tickets_purchased) AS total_tickets
         FROM customers c
         INNER JOIN ticket_sales ts ON c.customer_id = ts.customer_id
@@ -100,6 +104,7 @@ def eventcustomerlist():
 
 @app.route("/customers", methods=["GET", "POST"])
 def customers():
+    ''' Lists all customers or filters by name based on search input. '''
     cursor = getCursor()
     search_term = request.form.get('search', '')  # Get search term or empty string
     
@@ -128,6 +133,7 @@ def customers():
 
 @app.route("/customers/<int:customer_id>/tickets")
 def customertickets(customer_id):
+    ''' Shows a customer's ticket purchase history, including event names and totals. '''
     cursor = getCursor()
     # Get customer details
     cursor.execute("SELECT * FROM customers WHERE customer_id = %s;", (customer_id,))
@@ -143,20 +149,23 @@ def customertickets(customer_id):
     tickets = cursor.fetchall()
     
     total = sum(t['tickets_purchased'] for t in tickets)
-    source = request.args.get('source')
     event_id = request.args.get("event_id") 
-    return render_template("customertickets.html", customer=customer, tickets=tickets, total=total, source=source, event_id = event_id)
+    return render_template("customertickets.html", customer=customer, tickets=tickets, total=total, event_id = event_id)
 
 def is_valid_name(name):
+    ''' Checks that a name is at least 2 characters and contains only letters. '''
     return re.fullmatch(r"[A-Za-z]{2,}", name) is not None
 
 def calculate_age(birth_date, today):
+    ''' Calculates age given a birth date and the current date. '''
     age = today.year - birth_date.year
     if (today.month, today.day) < (birth_date.month, birth_date.day):
         age -= 1
     return age
 
 def validate_customer_data(first_name, family_name, date_of_birth_str, email, existing_customer_id=None):
+    ''' Validates first name, family name, email format, and birth date range. Returns errors if any. '''
+    errors = {}
     errors = {}
     today = date.today()
     
@@ -197,13 +206,14 @@ def validate_customer_data(first_name, family_name, date_of_birth_str, email, ex
 
 @app.route("/customers/add", methods=["GET", "POST"])
 def addcustomer():
+    ''' Adds a new customer to the database after validating inputs and ensuring email uniqueness. '''
     cursor = getCursor()
     today = datetime.now().date()
     min_birth_date = (today - timedelta(days=110*365)).isoformat()
     
     if request.method == "POST":
-        first_name = request.form.get('first_name').title()
-        family_name = request.form.get('family_name').title()
+        first_name = request.form.get('first_name').title().strip()
+        family_name = request.form.get('family_name').title().strip()
         date_of_birth_str = request.form.get('date_of_birth')
         email = request.form.get('email')
         
@@ -255,6 +265,7 @@ def addcustomer():
     
 @app.route("/customers/edit/<int:customer_id>", methods=["GET", "POST"])
 def editcustomer(customer_id):
+    ''' Edits customer details with validation and updates the record in the database. '''
     cursor = getCursor()
     today = datetime.now().date()
     min_birth_date = (today - timedelta(days=110*365)).isoformat()
@@ -321,9 +332,10 @@ def editcustomer(customer_id):
 
 @app.route("/futureevents")
 def futureevents():
+    ''' Lists all future events that have available tickets. '''
     cursor = getCursor()
     cursor.execute("""
-        SELECT e.event_id, e.event_name, e.event_date,  e.age_restriction,
+        SELECT e.event_id, e.event_name, e.event_date, e.age_restriction,
                e.capacity - COALESCE(SUM(ts.tickets_purchased), 0) AS remaining
         FROM events e
         LEFT JOIN ticket_sales ts ON e.event_id = ts.event_id
@@ -337,6 +349,7 @@ def futureevents():
 
 @app.route("/tickets/buy", methods=["GET", "POST"])
 def buytickets():
+    ''' Allows a user to purchase tickets for a future event, validating age and availability. '''
     cursor = getCursor()
     form_errors = {}
     
@@ -394,22 +407,41 @@ def buytickets():
                 WHERE c.customer_id = %s AND e.event_id = %s;
             """, (customer_id, event_id))
             result = cursor.fetchone()
-            
+
             if not result:
                 flash("Invalid customer selected", "error")
             elif result['age'] < event['age_restriction']:
                 form_errors['customer_id'] = f"Customer does not meet the age requirement (must be {event['age_restriction']}+)"
             else:
-                # Insert purchase
                 try:
+                # Check if the customer already booked tickets
                     cursor.execute("""
-                        INSERT INTO ticket_sales (customer_id, event_id, tickets_purchased)
-                        VALUES (%s, %s, %s);
-                    """, (customer_id, event_id, tickets))
-                    flash(f"Successfully purchased {tickets} tickets for {event['event_name']}!", "success")
+                        SELECT ticket_sales_id, tickets_purchased 
+                        FROM ticket_sales 
+                        WHERE customer_id = %s AND event_id = %s;
+                    """, (customer_id, event_id))
+                    existing = cursor.fetchone()
+
+                    if existing:
+                        new_total = existing['tickets_purchased'] + tickets
+                        cursor.execute("""
+                            UPDATE ticket_sales
+                            SET tickets_purchased = %s
+                            WHERE ticket_sales_id = %s;
+                        """, (new_total, existing['ticket_sales_id']))
+                        flash(f"Successfully purchased {tickets} tickets for {event['event_name']}!", "success")
+                    else:
+                        cursor.execute("""
+                            INSERT INTO ticket_sales (customer_id, event_id, tickets_purchased)
+                            VALUES (%s, %s, %s);
+                        """, (customer_id, event_id, tickets))
+                        flash(f"Successfully purchased {tickets} tickets for {event['event_name']}!", "success")
+
                     return redirect(url_for('futureevents'))
+
                 except Exception as e:
                     flash(f"Error processing purchase: {str(e)}", "error")
+
         
         # If we have errors, fall through to re-render the form
     

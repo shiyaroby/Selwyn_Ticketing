@@ -61,7 +61,10 @@
     </header>
 
     {% for category, message in get_flashed_messages(with_categories=true) %}
-    <div class="alert alert-{{ category }} text-center mt-3 mx-3">{{ message }}</div>
+    <div class="alert alert-{{ category }} alert-dismissible fade show text-center mt-3 mx-3" role="alert">
+      {{ message }}
+      <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
     {% endfor %}
 
     {% block content %}{% endblock %}

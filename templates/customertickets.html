@@ -29,21 +29,9 @@
         </tbody>
       </table>
       <div class="mt-4 text-center">
-        {% if source == 'eventcustomerlist' %}
-        {% if event_id %}
-        <a href="{{ url_for('eventcustomerlist', event_id=event_id) }}" class="btn btn-outline-warning">
-          <i class="bi bi-arrow-left-circle me-2"></i>← Back to Event
-        </a>
-        {% else %}
-        <a href="{{ url_for('events') }}" class="btn btn-outline-warning">
-          <i class="bi bi-arrow-left-circle me-2"></i>← Back to Events
-        </a>
-        {% endif %}
-        {% elif source == 'customers' %}
         <a href="{{ url_for('customers') }}" class="btn btn-outline-warning">
           <i class="bi bi-arrow-left-circle me-2"></i>← Back to Customers
         </a>
-        {% endif %}
       </div>
     </div>
   </div>
