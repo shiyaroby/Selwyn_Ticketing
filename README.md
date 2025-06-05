@@ -21,7 +21,6 @@
   ```sql
   ORDER BY family_name ASC, date_of_birth DESC
   ```
-
 ### 5. Age Restriction Enforcement
 - **Decision:** Calculated age using `TIMESTAMPDIFF` in SQL during ticket purchases.  
 - **Reason:** Ensures age is checked against the event date (not current date) for accuracy.
@@ -45,6 +44,10 @@
 ### 10. Clickable result for customer ticket summary
 - **Decision:** Created a button in the customer list  for ticket summary
 - **Reason:** Helps the user to easily navigate to that page
+
+### 11. Updating ticket purchase for each event by each customer
+- **Decision:** If the user has purchased tickets for same event multiple times, the ticket number will be updated
+- **Reason:** To maintain accurate and up-to-date ticket counts per customer for each event, ensuring data consistency and preventing duplicate entries that could lead to incorrect reporting or overbooking.
 
 ---
 
