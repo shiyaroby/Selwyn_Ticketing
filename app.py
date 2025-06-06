@@ -147,10 +147,10 @@ def customertickets(customer_id):
         WHERE ts.customer_id = %s;
     """, (customer_id,))
     tickets = cursor.fetchall()
-    
+    source = request.args.get('source')
     total = sum(t['tickets_purchased'] for t in tickets)
     event_id = request.args.get("event_id") 
-    return render_template("customertickets.html", customer=customer, tickets=tickets, total=total, event_id = event_id)
+    return render_template("customertickets.html", customer=customer, tickets=tickets, total=total, source=source, event_id = event_id)
 
 def is_valid_name(name):
     ''' Checks that a name is at least 2 characters and contains only letters. '''
