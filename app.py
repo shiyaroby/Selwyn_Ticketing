@@ -11,8 +11,7 @@ import connect
 import re
 
 app = Flask(__name__)
-# to be checked!!!!!!!!!!!!!
-app.secret_key = "your-secret-key"  
+app.secret_key = "my-secret-key@20"  
 connection = None
 cursor = None
 
@@ -53,7 +52,7 @@ def events():
 
 @app.route("/events/customerlist", methods=["GET", "POST"])
 def eventcustomerlist():
-    ''' Shows a list of customers who purchased tickets for a selected event. '''
+    ''' Shows a list of customers(along with their name, date of birth, email and the ticket summary link)  who purchased tickets for a selected event. '''
     # Fetch event_id from either POST or GET
     if request.method == "POST":
         event_id = request.form.get('event_id')
@@ -226,8 +225,7 @@ def addcustomer():
         if cursor.fetchone()['count'] > 0:
             errors['email'] = "Email already exists. Please use a different email."
         
-        if errors:
-            
+        if errors:            
             return render_template("addcustomer.html", 
                                  errors=errors,
                                  form_data=request.form,
@@ -257,7 +255,6 @@ def addcustomer():
         flash("Customer added succesully", "success")
 
         return redirect(url_for('customers'))
-
     return render_template("addcustomer.html", 
                          today=today.isoformat(), 
                          errors={},
@@ -327,7 +324,6 @@ def editcustomer(customer_id):
                          errors={},
                          today=today.isoformat(),
                          min_birth_date=min_birth_date)
-
 
 
 @app.route("/futureevents")

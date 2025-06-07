@@ -46,9 +46,24 @@
 - **Reason:** Helps the user to easily navigate to that page
 
 ### 11. Updating ticket purchase for each event by each customer
-- **Decision:** If the user has purchased tickets for same event multiple times, the ticket number will be updated
+- **Decision:** If the user has purchased tickets for the same event multiple times, the ticket count is updated rather than duplicated.
 - **Reason:** To maintain accurate and up-to-date ticket counts per customer for each event, ensuring data consistency and preventing duplicate entries that could lead to incorrect reporting or overbooking.
 
+### 12. Validations considered while adding and updating customer
+- **Decision:**
+Implemented the following validations:
+Name: Must be at least 2 characters long and contain only alphabetic characters.
+Date of Birth: Must not be a future date and the customer's age must not exceed 110 years.
+Email: Must follow a valid email format and prevented adding duplicate emails.
+- **Reason:**
+To ensure data integrity, prevent invalid or unrealistic entries, and maintain consistent customer records across the system.
+
+### 13. Validations considered while buying tickets
+- **Decision:**
+Age Validation: Ensured the customer meets the minimum age requirement as of the event date.
+Ticket Availability: Allowed purchase only if the requested number of tickets is available.
+- **Reason:**
+To ensure data integrity, prevent invalid or unrealistic entries, and maintain consistent customer records across the system.
 ---
 
 # Image Sources
