@@ -110,7 +110,8 @@ VALUES ('Workshop', 'Educational hands-on sessions');
 ```
 
 **5. Integrate `event_categories`:**  
-- Add a `category_id` column to the `events` table to reference `event_categories`.  
+- Add a `category_id` column to the `events` table to reference `event_categories`(by using foreign key constraint)  
+- Update existing events and assign the correct category to them.
 
 ---
 
