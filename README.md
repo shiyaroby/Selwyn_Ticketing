@@ -1,4 +1,3 @@
-```markdown
 # Selwyn Event Ticketing System - COMP636 Assessment
 
 ## Design Decisions
