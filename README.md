@@ -118,7 +118,7 @@ VALUES ('Workshop', 'Educational hands-on sessions');
 
 The website consists of four main sections, each with specific functionality:
 
-### 1. 🏠 Home  
+### 1. Home  
 The **Home Page** serves as an introduction and includes:
 - A short welcome paragraph  
 - A featured image  
@@ -128,7 +128,7 @@ The **Home Page** serves as an introduction and includes:
 
 ---
 
-### 2. 📅 All Events  
+### 2. All Events  
 The **All Events** section allows users to:
 - Select an event from a dropdown  
 - View details of the selected event:
@@ -138,7 +138,7 @@ The **All Events** section allows users to:
 
 ---
 
-### 3. 👤 Customers  
+### 3. Customers  
 The **Customers** section displays:
 - Customer details:
   - First Name  
@@ -151,7 +151,7 @@ The **Customers** section displays:
 
 ---
 
-### 4. 🎟️ Book Events  
+### 4. Book Events  
 The **Book Events** section lists:
 - Upcoming events with available tickets  
 - A **Buy Tickets** button for each event:
