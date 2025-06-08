@@ -115,4 +115,48 @@ VALUES ('Workshop', 'Educational hands-on sessions');
 
 ---
 
+## Website Navigation Structure
 
+The website consists of four main sections, each with specific functionality:
+
+### 1. Home  
+The **Home Page** serves as an introduction to the website and includes:
+- A brief introduction paragraph  
+- A featured home image  
+- Two buttons:  
+  - **Browse Events**  
+  - **Upcoming Events**
+
+---
+
+### 2. All Events  
+The **All Events** section allows users to:
+- Select an event from a dropdown list of all available events  
+- View detailed information about the selected event, including:  
+  - **Event Name**  
+  - **Event Date**  
+  - **Customer Details** (those who have booked for the event)
+
+---
+
+### 3. Customers  
+The **Customers** section displays:
+- Customer information:
+  - First Name  
+  - Last Name  
+  - Date of Birth  
+  - Email  
+- Two action buttons per customer:
+  - **Tickets** – redirects to the customer's ticket summary page  
+  - **Edit** – allows editing of customer details
+
+---
+
+### 4. Book Events  
+The **Book Events** section lists:
+- All **Upcoming Events** with available tickets  
+- A **Buy Tickets** button for each event  
+  - Clicking this button redirects to the ticket purchase page  
+  - The system verifies:
+    - **Customer’s Age**  
+    - **Ticket Availability**

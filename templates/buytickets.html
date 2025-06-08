@@ -1,6 +1,7 @@
 {% extends "base.html" %}
 
 {% block content %}
+<!-- Page from which tickets can be bought for future events-->
 <div class="container py-5">
   <div class="card border-warning bg-dark">
     <div class="card-header bg-warning text-dark py-3">
@@ -12,37 +13,7 @@
       <form method="POST" class="needs-validation" novalidate>
         {% if event %}
         <input type="hidden" name="event_id" value="{{ event.event_id }}">
-        <input type="hidden" name="from_event" value="{{ event.event_id }}">
-        <!-- <div class="mb-4">
-            <label class="form-label text-white">Event</label>
-            <input type="text" class="form-control bg-dark text-white border-warning" 
-                   value="{{ event.event_name }} ({{ event.event_date.strftime('%d %b %Y') }})" 
-                   readonly>
-            {% if form_errors and 'event_id' in form_errors %}
-              <div class="invalid-feedback d-block text-danger">
-                {{ form_errors['event_id'] }}
-              </div>
-            {% endif %}
-          </div>
-        {% else %}
-          <div class="mb-4">
-            <label class="form-label text-white">Select Event</label>
-            <select name="event_id"
-                    class="form-select bg-dark text-white border-warning {% if form_errors and 'event_id' in form_errors %}is-invalid{% endif %}"
-                    required>
-              <option value="" disabled selected>Choose an event...</option>
-              {% for ev in events %}
-                <option value="{{ ev.event_id }}"
-                        {% if request.form.get('event_id') == ev.event_id|string %}selected{% endif %}>
-                  {{ ev.event_name }} ({{ ev.event_date.strftime('%d %b %Y') }}) - {{ ev.remaining }} tickets left
-                </option>
-              {% endfor %}
-            </select>
-            <div class="invalid-feedback text-danger">
-              {{ form_errors['event_id'] | default('Please select an event.') }}
-            </div>
-          </div>
-        {% endif %} -->
+        <input type="hidden" name="from_event" value="{{ event.event_id }}">         
 
         <!-- Customer Selection -->
         <div class="mb-4">
